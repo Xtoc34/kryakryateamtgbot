@@ -1,60 +1,80 @@
-import os
 import asyncio
 import logging
-from aiohttp import web
+
 from aiogram import Bot, Dispatcher
-from aiogram.client.session.aiohttp import AiohttpSession 
-from database.db_handler import init_db
-from handlers import client, admin
+from aiogram.types import BotCommand
+from aiohttp import web
+from dotenv import load_dotenv
 
-logging.basicConfig(level=logging.INFO)
+load_dotenv()
 
-async def handle_ping(request):
-    return web.Response(text="OK", status=200)
+from config import settings
+from database import db_handler as db
+from handlers import admin, client
+from webapp import create_app
 
-async def main():
-    init_db()
-    print("💾 База даних успішно ініціалізована!")
 
-    IS_PA_SERVER = os.environ.get('PYTHONANYWHERE_SITE') is not None
-    BOT_TOKEN = os.environ.get('BOT_TOKEN')
-    
-    if not BOT_TOKEN:
+async def validate_telegram_setup(bot: Bot) -> None:
+    group = await bot.get_chat(settings.admin_group_id)
+    if not group.is_forum:
+        raise RuntimeError(
+            "ADMIN_GROUP_ID must point to a supergroup with Topics enabled. "
+            "Enable Topics in the Telegram group settings."
+        )
+
+    bot_member = await bot.get_chat_member(settings.admin_group_id, bot.id)
+    if bot_member.status != "administrator" or not getattr(bot_member, "can_manage_topics", False):
+        raise RuntimeError(
+            "The bot must be an administrator in the support group and must have Manage Topics permission."
+        )
+
+
+async def main() -> None:
+    logging.basicConfig(
+        level=getattr(logging, settings.log_level, logging.INFO),
+        format="%(asctime)s | %(levelname)s | %(name)s | %(message)s",
+    )
+    logger = logging.getLogger("support_bot")
+
+    await db.connect(settings.database_url)
+    try:
+        await db.init_db()
+        logger.info("Neon PostgreSQL connected and schema is ready")
+
+        bot = Bot(token=settings.bot_token)
         try:
-            from config import BOT_TOKEN as LOCAL_TOKEN
-            BOT_TOKEN = LOCAL_TOKEN
-        except ImportError:
-            print("❌ Помилка! Токен бота не знайдено")
-            return
+            await validate_telegram_setup(bot)
+            await bot.set_my_commands(
+                [
+                    BotCommand(command="start", description="Open main menu"),
+                    BotCommand(command="help", description="Frequently asked questions"),
+                ]
+            )
 
-        print("🌐 Запуск на сервері PythonAnywhere (через проксі)...")
-        session = AiohttpSession(proxy="http://proxy.server:3128")
-        bot = Bot(token=BOT_TOKEN, session=session)
-    else:
-        print("💻 Запуск напряму (без проксі)...")
-        bot = Bot(token=BOT_TOKEN)
+            dp = Dispatcher()
+            dp.include_router(admin.router)
+            dp.include_router(client.router)
 
-    dp = Dispatcher()
-    dp.include_router(admin.router)
-    dp.include_router(client.router)
+            app_runner = web.AppRunner(create_app())
+            await app_runner.setup()
+            site = web.TCPSite(app_runner, host="0.0.0.0", port=settings.port)
+            await site.start()
+            logger.info("Health server is listening on port %s", settings.port)
 
-    app = web.Application()
-    app.router.add_get('/', handle_ping)
-    runner = web.AppRunner(app)
-    await runner.setup()
-    
-    port = int(os.environ.get("PORT", 8080))
-    site = web.TCPSite(runner, '0.0.0.0', port)
-    await site.start()
-    print(f"🌍 Веб-сервер для пінгу запущен на порту {port}")
+            try:
+                await bot.delete_webhook(drop_pending_updates=False)
+                logger.info("Telegram support bot started")
+                await dp.start_polling(bot, close_bot_session=False)
+            finally:
+                await app_runner.cleanup()
+        finally:
+            await bot.session.close()
+    finally:
+        await db.close()
 
-    print("🚀 Бот запущений через Long Polling...")
-    
-    await bot.delete_webhook(drop_pending_updates=True)
-    await dp.start_polling(bot)
 
 if __name__ == "__main__":
     try:
         asyncio.run(main())
-    except (KeyboardInterrupt, SystemExit):
-        print("🛑 Бот зупинений.")
+    except KeyboardInterrupt:
+        logging.getLogger("support_bot").info("Bot stopped")

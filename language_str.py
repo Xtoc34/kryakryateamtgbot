@@ -1,42 +1,58 @@
 TEXTS = {
     "uk": {
-        "welcome": "👋 Вітаємо! Будь ласка, оберіть мову для продовження:\n\n👋 Welcome! Please choose a language to proceed:",
-        "main_menu": "🤖 **Головне меню**\n\nВітаємо у службі підтримки сайту подачі заявок. Оберіть потрібний варіант нижче:",
-        "btn_support": "✉️ Зв'язатися з технічною підтримкою",
+        "choose_language": "👋 Вітаємо! Оберіть мову для продовження:",
+        "main_menu": "🏠 <b>Головне меню</b>\n\nВітаємо у службі технічної підтримки. Оберіть потрібний варіант нижче:",
+        "btn_support": "✉️ Зв'язатися з техпідтримкою",
+        "btn_website": "🌐 Відкрити сайт",
         "btn_faq": "❓ Часті запитання (FAQ)",
-        "btn_links": "🌐 Наш сайт / Канал",
-        "support_activated": "🤖 **Режим зв'язку з підтримкою активовано.**\nБудь ласка, опишіть вашу проблему з сайтом. Якщо виникла помилка, обов'язково додайте скриншот або текст помилки, щоб менеджер міг допомогти якнайшвидше.",
-        "msg_sent": "✅ Ваше повідомлення надіслано менеджеру. Очікуйте на відповідь.",
-        "ticket_closed": "🛑 Менеджер завершив діалог. Дякуємо за звернення!",
-        "faq_text": (
-            "📌 **Часті запитання (FAQ) щодо роботи сайту:**\n\n"
-            "🔹 **1. Що робити, якщо сайт не відкривається або «завис»?**\n"
-            "👉 Спробуйте перезавантажити сторінку або перевірити підключення до інтенету. Якщо це не допомогло, натисніть «Зв'язатися з технічною підтримкою» тут у боті та повідомте нам.\n\n"
-            "🔹 **2. Як перевірити статус моєї заявки, яку я вже залишив на сайті?**\n"
-            "👉 Статус відображається в особистому кабінеті на сайті. Якщо кабінет не працює, напишіть у цей бот ваш номер заявки, і менеджер перевірить її статус вручну.\n\n"
-            "🔹 **3. Який графік роботи цієї техпідтримки?**\n"
-            "👉 Менеджери обробляють повідомлення в боті щодня з 09:00 до 21:00. Якщо у вас критична помилка в інший час — залиште повідомлення, ми розберемося з ним з самого ранку."
-        ),
-        "action_banned": "❌ Ви заблоковані в цій системі підтримки за спам або порушення правил."
+        "btn_language": "🌍 Змінити мову",
+        "btn_back": "⬅️ Назад",
+        "support_prompt": "🛠 <b>Технічна підтримка</b>\n\nЯкщо у вас виникла проблема, опишіть її детально. За можливості додайте скриншот або текст помилки, щоб менеджеру було зрозуміло, як її вирішити.\n\nМожете надіслати текст, фото, відео або файл. Щоб повернутися до меню, натисніть «Назад».",
+        "message_received": "✅ Ваше повідомлення надіслано до служби підтримки. Очікуйте на відповідь менеджера. Можете надіслати додаткові матеріали сюди ж.",
+        "after_hours": "🕘 Наразі технічна підтримка працює з 09:00 до 21:00. Менеджер обов'язково відповість у робочий час. Ваше звернення вже отримано.",
+        "faq": "❓ <b>Часті запитання</b>\n\n<b>1. Що робити, якщо сайт завис або не відкривається?</b>\nСпробуйте вимкнути VPN, а потім увімкнути його знову.\n\n<b>2. Що ще можна спробувати?</b>\nПерезавантажте сторінку та перевірте підключення до інтернету.\n\n<b>3. Коли працює технічна підтримка?</b>\nТехнічна підтримка працює з 09:00 до 21:00.\n\nЯкщо ці поради не допомогли, поверніться до головного меню та натисніть «Зв'язатися з техпідтримкою».",
+        "website_confirm": "Відкрити посилання?\n\nПосилання на сайт компанії:\n{url}",
+        "btn_open": "Відкрити",
+        "btn_cancel": "Скасувати",
+        "ticket_already_open": "У вас уже є відкрите звернення. Надсилайте додаткові повідомлення або файли сюди — вони потраплять до того самого діалогу з менеджером.",
+        "message_error": "Не вдалося передати повідомлення до підтримки. Спробуйте ще раз трохи пізніше.",
+        "manager_prefix": "👨‍💻 <b>Відповідь менеджера:</b>",
+        "rate_prompt": "✅ Менеджер відповів і закрив звернення.\n\nОцініть, будь ласка, якість відповіді та роботи технічної підтримки від 1 до 5:",
+        "rate_thanks": "Дякуємо за відгук! Ми стараємося бути кращими, а надихаєте нас саме ви ❤️",
+        "rate_invalid": "Будь ласка, оберіть оцінку від 1 до 5.",
+        "rating_already": "Оцінку вже надіслано або звернення не знайдено.",
+        "manager_reply_hint": "Щоб відповісти користувачу, натисніть Reply на його повідомленні в цьому топіку.",
+        "not_authorized": "У вас немає прав для виконання цієї дії.",
+        "ticket_not_found": "Не вдалося знайти активне звернення для цього топіка.",
+        "ticket_closed": "Це звернення вже закрите.",
+        "manual_closed": "Менеджер закрив ваше звернення. Будь ласка, оцініть якість відповіді та технічної підтримки від 1 до 5:",
     },
     "en": {
-        "welcome": "👋 Welcome! Please choose a language to proceed:\n\n👋 Вітаємо! Будь ласка, оберіть мову для продовження:",
-        "main_menu": "🤖 **Main Menu**\n\nWelcome to the application website support service. Please choose an option below:",
-        "btn_support": "✉️ Contact Technical Support",
-        "btn_faq": "❓ FAQ",
-        "btn_links": "🌐 Our Website / Channel",
-        "support_activated": "🤖 **Support mode activated.**\nPlease type the issue you are facing on the website. If an error occurred, make sure to attach a screenshot or error text so the manager can assist you faster.",
-        "msg_sent": "✅ Your message has been sent to the manager. Please wait for a reply.",
-        "ticket_closed": "🛑 The manager has closed the dialog. Thank you for reaching out!",
-        "faq_text": (
-            "📌 **Frequently Asked Questions (FAQ) about the website:**\n\n"
-            "🔹 **1. What should I do if the website won't load or is freezing?**\n"
-            "👉 Try reloading the page or checking your internet connection. If that doesn't help, click 'Contact Technical Support' here in the bot and report the issue.\n\n"
-            "🔹 **2. How do I check the status of a ticket I already submitted on the website?**\n"
-            "👉 The status is displayed in your personal account on the website. If the account dashboard is unavailable, send your ticket number to this bot, and the manager will check it manually.\n\n"
-            "🔹 **3. What is the support schedule?**\n"
-            "👉 Managers process bot messages daily from 09:00 to 21:00. If you encounter a critical bug outside these hours, leave a message, and we will look into it first thing in the morning."
-        ),
-        "action_banned": "❌ You are banned from using this support system due to spam or rules violation."
-    }
+        "choose_language": "👋 Welcome! Please choose your language:",
+        "main_menu": "🏠 <b>Main menu</b>\n\nWelcome to the technical support service. Please choose an option below:",
+        "btn_support": "✉️ Contact technical support",
+        "btn_website": "🌐 Open website",
+        "btn_faq": "❓ Frequently asked questions (FAQ)",
+        "btn_language": "🌍 Change language",
+        "btn_back": "⬅️ Back",
+        "support_prompt": "🛠 <b>Technical support</b>\n\nIf you have a problem, describe it in detail. If possible, attach a screenshot or the error text so the manager can understand how to solve it.\n\nYou can send text, photos, videos, or files. Press “Back” to return to the menu.",
+        "message_received": "✅ Your message has been sent to technical support. Please wait for a manager's reply. You can send additional details here.",
+        "after_hours": "🕘 Technical support is currently available from 09:00 to 21:00. A manager will reply during working hours. Your request has been received.",
+        "faq": "❓ <b>Frequently asked questions</b>\n\n<b>1. What should I do if the website freezes or does not open?</b>\nTry turning your VPN off and then on again.\n\n<b>2. What else can I try?</b>\nReload the page and check your internet connection.\n\n<b>3. What are the support hours?</b>\nTechnical support is available from 09:00 to 21:00.\n\nIf these tips do not help, return to the main menu and select “Contact technical support”.",
+        "website_confirm": "Open this link?\n\nCompany website:\n{url}",
+        "btn_open": "Open",
+        "btn_cancel": "Cancel",
+        "ticket_already_open": "You already have an open ticket. Send additional messages or files here and they will be added to the same conversation with the manager.",
+        "message_error": "Your message could not be delivered to support. Please try again later.",
+        "manager_prefix": "👨‍💻 <b>Manager's reply:</b>",
+        "rate_prompt": "✅ The manager has replied and closed your ticket.\n\nPlease rate the manager's reply and the technical support service from 1 to 5:",
+        "rate_thanks": "Thank you for your feedback! We keep striving to improve, and you are what inspires us ❤️",
+        "rate_invalid": "Please choose a rating from 1 to 5.",
+        "rating_already": "The rating was already submitted or the ticket was not found.",
+        "manager_reply_hint": "To reply to a user, use Telegram Reply on the user's message in this topic.",
+        "not_authorized": "You are not allowed to perform this action.",
+        "ticket_not_found": "No active ticket was found for this topic.",
+        "ticket_closed": "This ticket is already closed.",
+        "manual_closed": "The manager has closed your ticket. Please rate the reply and technical support service from 1 to 5:",
+    },
 }
